@@ -319,13 +319,6 @@
             </div>
             <div class="tile-sub">12.5% من الـPV للتذكرة</div>
         </div>
-        <div class="tile">
-            <div class="tile-row">
-                <span class="tile-label">فعاليات عشان 2,000 في الشهر</span>
-                <span class="tile-value"><span class="num" id="events">5</span></span>
-            </div>
-            <div class="tile-sub" id="monthly">يعني 2,250 في الشهر</div>
-        </div>
     </div>
 
     <p class="warn" id="warn" hidden>الـPV والرسوم بياخدوا المبيعات كلها، فمفيش رقم للفعالية. قلّل الـPV أو زوّد السعر.</p>
@@ -338,7 +331,6 @@
             <li>الـPV معتمدة بدولار للنقطة، وبتتقرب لأقرب نص نقطة.</li>
             <li>الشبكة 24.5% من الـPV: 12.5% للمباشر، وبعدها 3 و3 و2، و1% لكل مستوى من الخامس للتامن.</li>
             <li>سحب الفلوس ليه شروطه، ومش محسوب هنا.</li>
-            <li>الـ2,000 دي من التذاكر بس، مش من الشبكة ولا من الباكدج.</li>
             <li>أرقام على الورق، مش وعد دخل.</li>
         </ul>
     </details>
@@ -354,7 +346,6 @@
         var PV_PRICE = 1;
         var DIRECT_SHARE = 0.125;
         var NETWORK_SHARE = 0.245;
-        var TARGET = 2000;
 
         var priceInput = document.getElementById('price');
         var pvInput = document.getElementById('pv');
@@ -385,8 +376,6 @@
             var networkGross = pvTotal * NETWORK_SHARE;
             var directGross = pv * DIRECT_SHARE;
 
-            var events = keeps > 0 ? Math.ceil(TARGET / keeps) : null;
-
             document.getElementById('keeps').textContent = money(keeps);
             document.getElementById('keepsWrap').className = keeps < 0 ? 'hero-value negative' : 'hero-value';
             document.getElementById('perSeat').textContent = seats > 0
@@ -398,10 +387,6 @@
 
             document.getElementById('netGross').textContent = money(networkGross);
             document.getElementById('directGross').textContent = money(directGross);
-            document.getElementById('events').textContent = events === null ? '—' : String(events);
-            document.getElementById('monthly').textContent = events === null
-                ? 'بالأرقام دي مفيش ربح في الفعالية'
-                : 'يعني ' + money(events * keeps) + ' في الشهر';
             document.getElementById('warn').hidden = keeps > 0;
         }
 
